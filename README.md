@@ -12,4 +12,5 @@ Projeto independente. Consulte o código-fonte para conhecer o estado atual da i
 
 ---
 
-Repositório: https://github.com/bracco42/AppLucro.com
+Repositório: https://github.com/bernarddbracco/AppLucro.com
+Demonstração: https://applucro-com.bernarddbracco.workers.dev/
