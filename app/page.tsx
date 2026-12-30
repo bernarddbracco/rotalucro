@@ -656,8 +656,8 @@ export default function RideProfitCalculator() {
     }}>
       <div style={{ marginBottom: '20px' }}>
         <img 
-          src="/logo.svg" 
-          alt="Ride Profit Calculator Logo"
+          src="/applucro-logo.svg" 
+          alt="AppLucro"
           style={{ 
             width: 'min(300px, 80vw)',  // Usa 300px ou 80% da largura da tela (o que for menor)
             height: 'auto',             // Mantém a proporção
