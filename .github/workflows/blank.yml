@@ -1,4 +1,4 @@
-name: Build and Deploy AppLucro
+name: Build and Deploy RotaLucro
 
 on:
   push:
