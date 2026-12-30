@@ -246,7 +246,7 @@ const formatCurrency = (value: number): string => {
   return `$${value.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 };
 
-export default function RideProfitCalculator() {
+export default function RotaLucroCalculator() {
   const [fuelPrice, setFuelPrice] = useState<string>('');
   const [fuelEfficiency, setFuelEfficiency] = useState<string>('');
   const [insuranceValue, setInsuranceValue] = useState<string>('');
@@ -656,8 +656,8 @@ export default function RideProfitCalculator() {
     }}>
       <div style={{ marginBottom: '20px' }}>
         <img 
-          src="/applucro-logo.svg" 
-          alt="AppLucro"
+          src="/rotalucro-logo.svg" 
+          alt="RotaLucro"
           style={{ 
             width: 'min(300px, 80vw)',  // Usa 300px ou 80% da largura da tela (o que for menor)
             height: 'auto',             // Mantém a proporção
@@ -1047,7 +1047,7 @@ export default function RideProfitCalculator() {
         <div style={{ color: 'white', fontFamily: 'Arial, sans-serif', marginBottom: '10px' }}>
           OpenSource!!!{' '}
           <a 
-            href="https://github.com/bracco42/AppLucro.com" 
+            href="https://github.com/bernarddbracco/rotalucro" 
             target="_blank" 
             rel="noopener noreferrer"
             style={{
