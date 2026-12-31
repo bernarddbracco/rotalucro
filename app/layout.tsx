@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   applicationName: 'RotaLucro',
   manifest: '/manifest.json',
   icons: {
-    icon: [{ url: '/rotalucro-logo.svg', type: 'image/svg+xml' }],
-    apple: [{ url: '/rotalucro-logo.svg', type: 'image/svg+xml' }],
+    icon: [{ url: '/app-icon.svg', type: 'image/svg+xml' }],
+    apple: [{ url: '/app-icon.svg', type: 'image/svg+xml' }],
   },
   appleWebApp: { capable: true, title: 'RotaLucro', statusBarStyle: 'black-translucent' },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#08111f',
+  themeColor: '#0b1728',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',

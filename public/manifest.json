@@ -3,15 +3,16 @@
   "short_name": "RotaLucro",
   "description": "Calcule o lucro real das suas corridas e rotas.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#08111f",
+  "background_color": "#0b1728",
   "theme_color": "#10b981",
   "icons": [
     {
-      "src": "/rotalucro-logo.svg",
+      "src": "/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ],
   "related_applications": [],
