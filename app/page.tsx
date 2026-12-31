@@ -1,4 +1,6 @@
+import { calculateRideProfit } from "../lib/calculations";
 'use client';
+
 
 import React, { useState, useEffect } from 'react';
 
@@ -387,55 +389,29 @@ export default function RotaLucroCalculator() {
   };
 
   useEffect(() => {
-    if (!fuelPrice || !fuelEfficiency || !rideValue || !rideDistance || !rideTime) {
+    const result = calculateRideProfit({
+      fuelPrice,
+      fuelEfficiency,
+      insuranceValue,
+      insurancePeriodicity,
+      insurancePremium,
+      maintenanceCosts,
+      vehicleValue,
+      workingHours,
+      workingDays,
+      rideValue,
+      rideDistance,
+      rideTime,
+    });
+
+    if (!result) {
       setShortTermProfit(null);
       setLongTermProfit(null);
       return;
     }
 
-    const fuelCostPerKm = parseInput(fuelEfficiency) > 0 ? parseInput(fuelPrice) / parseInput(fuelEfficiency) : 0;
-    const rideFuelCost = fuelCostPerKm * parseInput(rideDistance);
-    const shortTerm = parseInput(rideValue) - rideFuelCost;
-    setShortTermProfit(isNaN(shortTerm) ? null : shortTerm);
-
-    const daysPerWeek = parseInput(workingDays) || 5;
-    const hoursPerDay = parseInput(workingHours) || 8;
-    const annualWorkedMinutes = hoursPerDay * 60 * daysPerWeek * 252 / 5;
-
-    const annualCosts = maintenanceCosts.map(c => {
-      switch(c.periodicity) {
-        case 'monthly': return c.value * 12;
-        case 'weekly': return c.value * (252 / daysPerWeek);
-        case 'daily': return c.value * (252 * daysPerWeek / 5 * hoursPerDay / 8);
-        default: return c.value;
-      }
-    });
-
-    const annualInsurance = (() => {
-      switch(insurancePeriodicity) {
-        case 'monthly': return parseInput(insuranceValue) * 12;
-        case 'weekly': return parseInput(insuranceValue) * (252 / daysPerWeek);
-        case 'daily': return parseInput(insuranceValue) * (252 * daysPerWeek / 5 * hoursPerDay / 8);
-        default: return parseInput(insuranceValue);
-      }
-    })();
-
-    const annualPremium = parseInput(insurancePremium);
-    const timeFactor = annualWorkedMinutes > 0 ? parseInput(rideTime) / annualWorkedMinutes : 0;
-
-    const rideMaintenanceCost = annualCosts.reduce((a, b) => a + b, 0) * timeFactor;
-    const rideInsuranceCost = annualInsurance * timeFactor;
-    const rideDepreciation = parseInput(vehicleValue) * 0.0333 * timeFactor;
-    const rideRiskCost = annualPremium * 0.1 * timeFactor;
-
-    const longTerm = parseInput(rideValue) - 
-      rideFuelCost - 
-      rideMaintenanceCost - 
-      rideInsuranceCost - 
-      rideDepreciation - 
-      rideRiskCost;
-      
-    setLongTermProfit(isNaN(longTerm) ? null : longTerm);
+    setShortTermProfit(result.shortTermProfit);
+    setLongTermProfit(result.longTermProfit);
   }, [
     fuelPrice, fuelEfficiency, insuranceValue, insurancePeriodicity, insurancePremium,
     maintenanceCosts, vehicleValue, workingHours, workingDays, 
