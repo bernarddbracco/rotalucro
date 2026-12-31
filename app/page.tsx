@@ -1,5 +1,6 @@
-import { calculateRideProfit } from "../lib/calculations";
 'use client';
+
+import { calculateRideProfit } from "../lib/calculations";
 
 
 import React, { useState, useEffect } from 'react';

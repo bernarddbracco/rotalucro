@@ -31,7 +31,7 @@ export function parseNumericInput(value: string): number {
   const formattedValue = value
     .replace(/[^0-9.,]/g, "")
     .replace(",", ".")
-    .replace(/(\\..*)\\./g, "$1");
+    .replace(/(\..*)\./g, "$1");
 
   return formattedValue === "" || Number.isNaN(Number.parseFloat(formattedValue))
     ? 0
