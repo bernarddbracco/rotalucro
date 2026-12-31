@@ -1,8 +1,11 @@
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  esbuild: {
-    jsx: "automatic",
+  // Vite 8 uses Oxc for TSX transforms; configure its JSX runtime explicitly.
+  oxc: {
+    jsx: {
+      runtime: "automatic",
+    },
   },
   test: {
     environment: "jsdom",
