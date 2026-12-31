@@ -13,4 +13,4 @@ O RotaLucro ajuda a estimar o lucro real de cada corrida, considerando combustí
 
 ## Demonstração
 
-https://rotalucro.bernarddbracco.workers.dev/
+https://rotalucro.bernardbr.workers.dev/
